@@ -26,23 +26,36 @@ git sparse-checkout set vanilla-js
 
 ## Development
 
-Once you've cloned this and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server.
+The demo is plain HTML, CSS and JavaScript (native ES modules). There is nothing to install and no build step.
 
-To keep our API keys safe, we use a [Netlify function](https://www.netlify.com/products/functions/) to fetch the data securely.
-
-To use Netlify functions locally you will need to install the [Netlify CLI-package](https://www.npmjs.com/package/netlify-cli) and start a local dev server.
+1. Open [`config.js`](./config.js) and replace the `environment-xxxx` placeholder with your environment client API key (created in the Enterspeed app under **Environments**).
+2. Serve the folder with any static web server, for example:
 
 ```sh
-netlify dev
+npx serve .
 ```
 
-Open up [http://localhost:8888](http://localhost:8888), and you should be ready to go!
+3. Open the URL it prints (for example [http://localhost:3000](http://localhost:3000)).
 
-## Environment Variables
+ES modules don't load from `file://`, so opening `index.html` directly won't work. Routing uses hash URLs (`#/` and `#/post/<url>`), so refreshing, the back button and direct links work on any static host without rewrite rules.
 
-To run this project, you will need to add the following environment variables to your .env file
+### Files
 
-`ENTERSPEED_PRODUCTION_ENVIRONMENT_API_KEY`
+- `index.html`: the page shell
+- `app.js`: hash-based routing and rendering
+- `enterspeed.js`: fetches views from the Enterspeed Delivery API (v2) by handle or URL
+- `config.js`: the API key and the Delivery API URL
+- `styles.css`: the styling
+
+## ⚠️ About the API key
+
+To keep the demo simple, the page calls the Delivery API straight from the browser. That means the API key in `config.js` is visible to anyone who visits the site. **Never expose an API key in client-side code in a real project.** Keep it on a server (an API route, a serverless function or a backend) or inject it from environment config, and call Enterspeed from there.
+
+Don't commit your real key. To stop git from picking up your local change to `config.js`, run:
+
+```sh
+git update-index --skip-worktree config.js
+```
 
 ## What you'll need
 
@@ -75,4 +88,37 @@ curl --location --request POST 'https://api.enterspeed.com/ingest/v2/UNIQUE-ID' 
 
 ### Setting up your schemas in Enterspeed
 
-The schemas used to transform the data in Enterspeed can be found here: [DEMO DATA](./DEMO-DATA/).
+The schemas used to transform the data in Enterspeed can be found here: [DEMO DATA](./DEMO-DATA/). They are JavaScript schemas. Create two schemas with these aliases, since the schemas refer to each other by alias:
+
+| Alias | File | What it creates |
+| --- | --- | --- |
+| `blogPost` | [`enterspeed-blogPost.js`](./DEMO-DATA/enterspeed-blogPost.js) | A view for each blog post, routed by its URL |
+| `blogList` | [`enterspeed-blogList.js`](./DEMO-DATA/enterspeed-blogList.js) | The list of blog posts, available under the handle `blogList` |
+
+**blogPost** triggers on source entities of type `blogPost` and maps them to:
+
+```json
+{
+  "url": "/blog/my-post",
+  "title": "...",
+  "thumbnail": "...",
+  "excerpt": "...",
+  "date": "...",
+  "author": { "name": "..." },
+  "content": "..."
+}
+```
+
+`thumbnail` is mapped from the source entity's `featuredImage`. When a post changes, its parent is reprocessed, so the blog list stays up to date.
+
+**blogList** triggers on the source entity of type `blog` and references the `blogPost` views of its children:
+
+```json
+{
+  "content": [
+    { "url": "/blog/my-post", "title": "...", "thumbnail": "...", "...": "..." }
+  ]
+}
+```
+
+The front end fetches the list by handle (`blogList`) and each post by URL. Both get the same fields, so the list page and the post page read them the same way.

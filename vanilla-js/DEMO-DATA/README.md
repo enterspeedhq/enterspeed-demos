@@ -8,8 +8,8 @@ The file is a Postman collection, which makes it easy to [import into Postman](h
 
 ## `enterspeed-blogList.js`
 
-The schema used in Enterspeed to transform the data, creating the **blog list**. Read more about transforming in Enterspeed [here](https://docs.enterspeed.com/transform).
+The JavaScript schema (alias `blogList`) used in Enterspeed to transform the data, creating the **blog list**. It triggers on the `blog` source entity, is available under the handle `blogList` and references the `blogPost` views of its children. Read more about transforming in Enterspeed [here](https://docs.enterspeed.com/transform).
 
 ## `enterspeed-blogPost.js`
 
-The schema used in Enterspeed to transform the data, creating the **single blog post**. Read more about transforming in Enterspeed [here](https://docs.enterspeed.com/transform).
+The JavaScript schema (alias `blogPost`) used in Enterspeed to transform the data, creating the **single blog post**. It triggers on `blogPost` source entities, is routed by URL and maps `url`, `title`, `thumbnail` (from `featuredImage`), `excerpt`, `date`, `author.name` and `content`. When a post changes, it reprocesses the parent blog list. Read more about transforming in Enterspeed [here](https://docs.enterspeed.com/transform).
