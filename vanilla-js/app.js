@@ -5,6 +5,7 @@ const main = document.getElementById("main");
 const showError = (error) => {
   console.error(error);
   main.innerHTML = `<p class="error">Could not load content from Enterspeed.</p>`;
+  main.querySelector(".error").append(` ${error.message}`);
 };
 
 const renderHomePage = async () => {

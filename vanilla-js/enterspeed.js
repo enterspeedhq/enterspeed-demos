@@ -15,6 +15,15 @@ const fetchFromEnterspeed = async (query) => {
       })
     : await fetch(`/api/enterspeed?${params}`);
 
+  // The /api/enterspeed proxy always answers with JSON. Anything else means it isn't there,
+  // which is what happens locally when config.js has no key.
+  const isJson = response.headers.get("Content-Type")?.includes("application/json");
+  if (!ENTERSPEED_ENVIRONMENT_API_KEY && !isJson) {
+    throw new Error(
+      "No API key in config.js. Add your environment client API key there to run the site locally."
+    );
+  }
+
   if (!response.ok) {
     throw new Error(`Enterspeed responded with ${response.status}`);
   }

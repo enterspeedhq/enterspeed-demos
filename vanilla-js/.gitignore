@@ -1,0 +1,6 @@
+# Environment files (may contain API keys)
+.env
+.env.*
+
+# Local Vercel project settings
+.vercel
