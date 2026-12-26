@@ -28,7 +28,7 @@ git sparse-checkout set vanilla-js
 
 The demo is plain HTML, CSS and JavaScript (native ES modules). There is nothing to install and no build step.
 
-1. Open [`config.js`](./config.js) and replace the `environment-xxxx` placeholder with your environment client API key (created in the Enterspeed app under **Environments**).
+1. Open [`config.js`](./config.js) and paste your environment client API key (created in the Enterspeed app under **Environments**) into `ENTERSPEED_ENVIRONMENT_API_KEY`.
 2. Serve the folder with any static web server, for example:
 
 ```sh
@@ -44,12 +44,16 @@ ES modules don't load from `file://`, so opening `index.html` directly won't wor
 - `index.html`: the page shell
 - `app.js`: hash-based routing and rendering
 - `enterspeed.js`: fetches views from the Enterspeed Delivery API (v2) by handle or URL
-- `config.js`: the API key and the Delivery API URL
+- `config.js`: the API key for local development and the Delivery API URL
+- `api/enterspeed.js`: a serverless proxy, only used when the site is deployed to Vercel, so the API key isn't exposed
 - `styles.css`: the styling
 
 ## ⚠️ About the API key
 
-To keep the demo simple, the page calls the Delivery API straight from the browser. That means the API key in `config.js` is visible to anyone who visits the site. **Never expose an API key in client-side code in a real project.** Keep it on a server (an API route, a serverless function or a backend) or inject it from environment config, and call Enterspeed from there.
+Anything in `config.js` is sent to the browser, so a key there is visible to anyone who visits the site. **Never expose an API key in client-side code.** The demo handles it like this:
+
+- **Locally**, with a key in `config.js`, the page calls the Delivery API straight from the browser. That keeps local development to a static server and nothing else.
+- **Deployed to Vercel**, `config.js` has no key, so the page calls `/api/enterspeed` instead. That function, [`api/enterspeed.js`](./api/enterspeed.js), reads the key from the `ENTERSPEED_API_KEY` environment variable and calls Enterspeed from the server, so the key never reaches the browser. It's only used for the deployed demo; you don't need it to run the site locally.
 
 Don't commit your real key. To stop git from picking up your local change to `config.js`, run:
 

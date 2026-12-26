@@ -5,11 +5,15 @@ import {
 
 // Fetches from the Enterspeed Delivery API (v2).
 // query is either { handle: "blogList" } or { url: "/my-post" }.
+// With a key in config.js (local development), the browser calls Enterspeed directly.
+// Without one (deployed), it calls the /api/enterspeed proxy, which adds the key on the server.
 const fetchFromEnterspeed = async (query) => {
   const params = new URLSearchParams(query);
-  const response = await fetch(`${ENTERSPEED_DELIVERY_API_URL}?${params}`, {
-    headers: { "X-Api-Key": ENTERSPEED_ENVIRONMENT_API_KEY },
-  });
+  const response = ENTERSPEED_ENVIRONMENT_API_KEY
+    ? await fetch(`${ENTERSPEED_DELIVERY_API_URL}?${params}`, {
+        headers: { "X-Api-Key": ENTERSPEED_ENVIRONMENT_API_KEY },
+      })
+    : await fetch(`/api/enterspeed?${params}`);
 
   if (!response.ok) {
     throw new Error(`Enterspeed responded with ${response.status}`);
