@@ -1,15 +1,6 @@
-# dependencies
-/node_modules
-
-# Local Netlify folder
-.netlify
-
-# env files
+# Environment files (may contain API keys)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
 
-# Prettier
-.prettierignore
+# Local Vercel project settings
+.vercel

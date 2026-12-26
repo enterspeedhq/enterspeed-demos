@@ -1,0 +1,146 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.5;
+  color: #1f2937;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #1e40af;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 1.25rem 1.5rem;
+}
+
+header .container {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.content {
+  background: #e5e7eb;
+}
+
+.content .container {
+  padding-block: 4rem;
+}
+
+footer {
+  text-align: center;
+}
+
+/* Blog list */
+.posts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #d1d5db;
+  border-radius: 0.25rem;
+  transition: box-shadow 0.3s;
+}
+
+.card:hover {
+  background: #f9fafb;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 16rem;
+  object-fit: cover;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+}
+
+.card p {
+  margin: 0;
+  color: #374151;
+}
+
+.meta {
+  margin-bottom: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #4b5563;
+}
+
+/* Blog post */
+.post {
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.post h1,
+.post > .meta {
+  text-align: center;
+}
+
+.post h1 {
+  max-width: 32rem;
+  margin: 0 auto 1.5rem;
+  font-size: 2.25rem;
+  line-height: 1.1;
+}
+
+.post > img {
+  margin: 2rem auto;
+  border-radius: 0.25rem;
+  box-shadow: 0 10px 25px rgb(0 0 0 / 0.15);
+}
+
+.post article {
+  font-size: 1.125rem;
+  color: #374151;
+}
+
+.post article p {
+  margin: 0 0 1.5rem;
+}
+
+.back {
+  display: inline-block;
+  margin: 1rem 0 2rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.error {
+  text-align: center;
+  color: #b91c1c;
+}

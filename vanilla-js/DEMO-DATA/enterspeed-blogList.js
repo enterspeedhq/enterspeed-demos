@@ -1,6 +1,6 @@
 /** @type {Enterspeed.FullSchema} */
 export default {
-  triggers: function(context) {
+  triggers: function (context) {
     context.triggers('postman', ['blog'])
   },
   routes: function (sourceEntity, context) {
